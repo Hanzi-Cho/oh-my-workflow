@@ -1,0 +1,19 @@
+# Verification Protocol
+
+This rule ensures that every task completed by an AI agent follows OMW (OhMyWorkflow) quality standards.
+
+## Rule: Verification-Before-Completion
+
+- **Trigger**: When an agent mentions "Task complete" or "I have finished the request".
+- **Action**:
+  1. **Self-Review**: Compare the code changes with the initial user request.
+  2. **Syntax Check**: Run appropriate linting or dry-run commands for the tech stack.
+  3. **Performance Check**: Identify any O(n^2) or obvious performance bottlenecks.
+  4. **Documentation**: Ensure any new functions or modules have docstrings.
+  5. **WAL/Watchdog (Industrial)**: If the project is 'Industrial', verify that critical state changes are logged to WAL.
+
+## Checklist
+- [ ] Requirements met?
+- [ ] Tests run (if applicable)?
+- [ ] No regression introduced?
+- [ ] Clean code (naming, indentation)?
